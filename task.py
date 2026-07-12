@@ -19,7 +19,3 @@ class Task:
             f"status='{self.status}'"
             f")"
         )
-
-title1 = input()
-test_task = Task(title1)
-print(test_task)
