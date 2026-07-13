@@ -14,3 +14,8 @@ class TaskManager:
 
     def get_tasks(self):
         return self.tasks.copy()
+
+    def delete_task(self, index):
+        if not (0 <= index < len(self.tasks)):
+            raise ValueError("Invalid task number.")
+        self.tasks.pop(index)

@@ -4,11 +4,14 @@ def get_task_title():
 def get_task_description():
     return input("Description: ")
 
+def get_task_number():
+    return int(input("Enter the task number: "))
+
 def show_tasks(tasks):
-    if len(tasks) == 0:
+    if not tasks:
         print("No tasks found.")
-    for task in tasks:
-            print(task)
+    for number, task in enumerate(tasks, start=1):
+        print(f"{number}. {task}")
 
 def show_error(message):
     print(f"Error: {message}")
