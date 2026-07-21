@@ -5,9 +5,6 @@ class TaskManager:
     def __init__(self) -> None:
         self.tasks: list[Task] = []
 
-    def get_tasks(self) -> list[Task]:
-        return self.tasks.copy()
-
     def add_task(self, title: str, description: str = "") -> None:
         # Create task
         task = Task(title, description)
@@ -27,3 +24,6 @@ class TaskManager:
             raise ValueError("Invalid task index.")
 
         self.tasks.pop(index)
+
+    def get_tasks(self) -> list[Task]:
+        return self.tasks.copy()

@@ -1,10 +1,14 @@
 def show_menu() -> None:
-    print("===== TO-DO LIST ====="
-          "1. Add task"
-          "2. View tasks"
-          "3. Update task"
-          "4. Delete task"
-          "5. Exit")
+    print("\n===== TO-DO LIST ====="
+          "\n1. Add task"
+          "\n2. View tasks"
+          "\n3. Update task"
+          "\n4. Delete task"
+          "\n5. Exit")
+
+def get_menu_choice() -> str:
+    choice = input("Choose an option: ")
+    return choice
 
 def get_task_title() -> str:
     return input("Title: ")
