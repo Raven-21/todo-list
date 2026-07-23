@@ -12,17 +12,17 @@ class TaskManager:
         # Add task to the collection
         self.tasks.append(task)
 
-    def update_task(self, index: int, title: str, description: str) -> None:
+    def check_task_index(self, index: int) -> None:
         if not (0 <= index < len(self.tasks)):
             raise ValueError("Invalid task index.")
 
+    def update_task(self, index: int, title: str, description: str) -> None:
+        self.check_task_index(index)
         task: Task = self.tasks[index]
         task.update(title, description)
 
     def delete_task(self, index: int) -> None:
-        if not (0 <= index < len(self.tasks)):
-            raise ValueError("Invalid task index.")
-
+        self.check_task_index(index)
         self.tasks.pop(index)
 
     def get_tasks(self) -> list[Task]:
