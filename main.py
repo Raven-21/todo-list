@@ -28,21 +28,50 @@ while True:
 
         elif choice == "3":     # 3. Update task
             # Display the list of current tasks
-            show_tasks(manager.get_tasks())
+            tasks = manager.get_tasks()
+            show_tasks(tasks)
 
-            # Enter and verify the correct modified task number
-            task_number = get_task_number()
-            index = task_number - 1
-            manager.check_task_index(index)
+            # Empty Task List -> Return to Main Menu
+            if not tasks:
+                continue
 
-            # Enter the updated task information
-            title = get_task_title()
-            description = get_task_description()
+            while True:
+                try:
+                    # Enter and verify the correct modified task number
+                    task_number = get_task_number()
+                    index = task_number - 1
+                    manager.check_task_index(index)
 
-            manager.update_task(index, title, description)
+                    # Enter the updated task information
+                    title = get_task_title()
+                    description = get_task_description()
+
+                    manager.update_task(index, title, description)
+                    break
+                except ValueError as error:
+                    show_error(error)
 
         elif choice == "4":     # 4. Delete task
-            ...
+            # Display the list of current tasks
+            tasks = manager.get_tasks()
+            show_tasks(tasks)
+
+            # Empty Task List -> Return to Main Menu
+            if not tasks:
+                continue
+
+            while True:
+                try:
+                    # Enter and validate the task number
+                    task_number = get_task_number()
+                    index = task_number - 1
+                    manager.check_task_index(index)
+
+                    manager.delete_task(index)
+                    break
+                except ValueError as error:
+                    show_error(error)
+
         elif choice == "5":     # 5. Exit
             break
         else:
