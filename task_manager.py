@@ -26,5 +26,10 @@ class TaskManager:
         self.check_task_index(index)
         self.tasks.pop(index)
 
+    def complete_task(self, index: int) -> None:
+        self.check_task_index(index)
+        task: Task = self.tasks[index]
+        task.complete()
+
     def get_tasks(self) -> list[Task]:
         return self.tasks.copy()

@@ -7,11 +7,9 @@ class Task:
 
     def __str__(self) -> str:
         return (
-            f"Task("
-            f"title='{self.title}', "
-            f"description='{self.description}', "
-            f"status='{self.status}'"
-            f")"
+            f"Title: {self.title}, "
+            f"Description: {self.description}, "
+            f"Status: {self.status}"
         )
 
     def _validate_title(self, title: str) -> str:
@@ -25,3 +23,6 @@ class Task:
     def update(self, title: str, description: str) -> None:
         self.title = self._validate_title(title)
         self.description = description
+
+    def complete(self) -> None:
+        self.status = "complete"

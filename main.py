@@ -55,6 +55,21 @@ def handle_delete_task(manager: TaskManager) -> None:
     manager.delete_task(index)
 
 
+def handle_complete_task(manager: TaskManager) -> None:
+    # Display the list of current tasks
+    tasks = manager.get_tasks()
+    show_tasks(tasks)
+
+    # Empty Task List -> Return to Main Menu
+    if not tasks:
+        return
+
+    # Enter and validate the task number
+    index = get_valid_task_index(manager)
+
+    manager.complete_task(index)
+
+
 def get_valid_task_index(manager: TaskManager) -> int:
     while True:
         try:
@@ -83,7 +98,9 @@ def main() -> None:
                 handle_update_task(manager)
             elif choice == "4":     # 4. Delete task
                 handle_delete_task(manager)
-            elif choice == "5":     # 5. Exit
+            elif choice == "5":     # 5. Complete task
+                handle_complete_task(manager)
+            elif choice == "6":     # 6. Exit
                 break
             else:
                 show_error("Invalid menu option.")
