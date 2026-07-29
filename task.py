@@ -26,3 +26,10 @@ class Task:
 
     def complete(self) -> None:
         self.status = "complete"
+
+    def to_dict(self) -> dict:
+        return {
+            "title": self.title,
+            "description": self.description,
+            "status": self.status,
+        }
