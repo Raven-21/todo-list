@@ -33,3 +33,26 @@ class Task:
             "description": self.description,
             "status": self.status,
         }
+
+    @classmethod
+    def from_dict(cls, data: dict) -> "Task":
+        task = cls(
+            data["title"],
+            data.get("description", ""),
+        )
+
+        if data.get("status", "todo") == "complete":
+            task.complete()
+
+        return task
+
+# Test
+original_task = Task("Learn Python", "Study JSON")
+original_task.complete()
+
+data = original_task.to_dict()
+loaded_task = Task.from_dict(data)
+
+print(original_task)
+print(data)
+print(loaded_task)
