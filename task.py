@@ -45,14 +45,3 @@ class Task:
             task.complete()
 
         return task
-
-# Test
-original_task = Task("Learn Python", "Study JSON")
-original_task.complete()
-
-data = original_task.to_dict()
-loaded_task = Task.from_dict(data)
-
-print(original_task)
-print(data)
-print(loaded_task)
