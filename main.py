@@ -1,6 +1,6 @@
 from task_manager import TaskManager
 
-from storage import save_tasks
+from storage import save_tasks, load_tasks
 
 from ui import (
     show_menu,
@@ -113,10 +113,8 @@ def main() -> None:
 # if __name__ == "__main__":
 #     main()
 
-manager = TaskManager()
 
-manager.add_task("Learn Python", "Study JSON")
-manager.add_task("Read a book", "Read Chapter 3")
-manager.complete_task(0)
+tasks = load_tasks()
 
-save_tasks(manager.get_tasks())
+for task in tasks:
+    print(task)
