@@ -3,7 +3,7 @@ import json
 from task import Task
 
 
-def save_tasks(tasks: list[Task], file_path: str = "tasks.json") -> None:
+def save_tasks(tasks: list[Task], file_path: str = "task_data.json") -> None:
     data = [task.to_dict() for task in tasks]
     # data = []
     #
@@ -15,11 +15,15 @@ def save_tasks(tasks: list[Task], file_path: str = "tasks.json") -> None:
         json.dump(data, file, indent=4, ensure_ascii=False)
 
 
-def load_tasks(file_path: str = "tasks.json") -> list[Task]:
+def load_tasks(file_path: str = "task_data.json") -> list[Task]:
     try:
         with open(file_path, "r", encoding="utf-8") as file:
             data = json.load(file)
+
     except FileNotFoundError:
         return []
+
+    except json.JSONDecodeError as error:
+        raise ValueError("Task data file contains invalid JSON.") from error
 
     return [Task.from_dict(task_data) for task_data in data]

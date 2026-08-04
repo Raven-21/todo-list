@@ -1,10 +1,15 @@
+from typing import Optional
+
 from task import Task
 
 
 class TaskManager:
 
-    def __init__(self) -> None:
-        self.tasks: list[Task] = []
+    def __init__(self, tasks: Optional[list[Task]] = None) -> None:
+        if tasks is None:
+            self.tasks: list[Task] = []
+        else:
+            self.tasks = tasks.copy()
 
     def add_task(self, title: str, description: str = "") -> None:
         # Create task

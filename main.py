@@ -16,7 +16,9 @@ from ui import (
 def handle_add_task(manager: TaskManager) -> None:
     title = get_task_title()
     description = get_task_description()
+
     manager.add_task(title, description)
+    save_tasks(manager.get_tasks())
 
 
 def handle_view_tasks(manager: TaskManager) -> None:
@@ -40,6 +42,7 @@ def handle_update_task(manager: TaskManager) -> None:
     description = get_task_description()
 
     manager.update_task(index, title, description)
+    save_tasks(manager.get_tasks())
 
 
 def handle_delete_task(manager: TaskManager) -> None:
@@ -55,6 +58,7 @@ def handle_delete_task(manager: TaskManager) -> None:
     index = get_valid_task_index(manager)
 
     manager.delete_task(index)
+    save_tasks(manager.get_tasks())
 
 
 def handle_complete_task(manager: TaskManager) -> None:
@@ -70,6 +74,7 @@ def handle_complete_task(manager: TaskManager) -> None:
     index = get_valid_task_index(manager)
 
     manager.complete_task(index)
+    save_tasks(manager.get_tasks())
 
 
 def get_valid_task_index(manager: TaskManager) -> int:
@@ -85,7 +90,14 @@ def get_valid_task_index(manager: TaskManager) -> int:
 
 
 def main() -> None:
-    manager = TaskManager()
+    try:
+        tasks = load_tasks()
+
+    except ValueError as error:
+        show_error(error)
+        return
+
+    manager = TaskManager(tasks)
 
     while True:
         show_menu()
@@ -110,11 +122,5 @@ def main() -> None:
             show_error(error)
 
 
-# if __name__ == "__main__":
-#     main()
-
-
-tasks = load_tasks()
-
-for task in tasks:
-    print(task)
+if __name__ == "__main__":
+    main()

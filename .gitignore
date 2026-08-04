@@ -17,4 +17,4 @@ venv/
 Thumbs.db
 
 # Project data
-tasks.json
+task_data.json
