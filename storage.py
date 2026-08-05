@@ -26,4 +26,7 @@ def load_tasks(file_path: str = "task_data.json") -> list[Task]:
     except json.JSONDecodeError as error:
         raise ValueError("Task data file contains invalid JSON.") from error
 
+    if not isinstance(data, list):
+        raise ValueError("Task data must be a list.")
+
     return [Task.from_dict(task_data) for task_data in data]

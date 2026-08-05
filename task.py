@@ -36,12 +36,28 @@ class Task:
 
     @classmethod
     def from_dict(cls, data: dict) -> "Task":
-        task = cls(
-            data["title"],
-            data.get("description", ""),
-        )
+        if not isinstance(data, dict):
+            raise ValueError("Task data must be a dictionary.")
 
-        if data.get("status", "todo") == "complete":
+        if "title" not in data:
+            raise ValueError("Task title is missing.")
+
+        title = data["title"]
+        description = data.get("description", "")
+        status = data.get("status", "todo")
+
+        if not isinstance(title, str):
+            raise ValueError("Task title must be a string.")
+
+        if not isinstance(description, str):
+            raise ValueError("Task description must be a string.")
+
+        if status not in ("todo", "complete"):
+            raise ValueError("Invalid task status.")
+
+        task = cls(title, description)
+
+        if status == "complete":
             task.complete()
 
         return task
