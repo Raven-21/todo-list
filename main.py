@@ -1,6 +1,10 @@
 from task_manager import TaskManager
 
-from storage import save_tasks, load_tasks
+from storage import (
+    StorageError,
+    save_tasks,
+    load_tasks,
+)
 
 from ui import (
     show_menu,
@@ -93,7 +97,7 @@ def main() -> None:
     try:
         tasks = load_tasks()
 
-    except ValueError as error:
+    except StorageError as error:
         show_error(error)
         return
 
@@ -118,8 +122,13 @@ def main() -> None:
                 break
             else:
                 show_error("Invalid menu option.")
+
         except ValueError as error:
             show_error(error)
+
+        except StorageError as error:
+            show_error(error)
+            return
 
 
 if __name__ == "__main__":
