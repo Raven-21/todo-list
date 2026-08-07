@@ -4,8 +4,8 @@ def show_menu() -> None:
         "\n1. Add task"
         "\n2. View tasks"
         "\n3. Update task"
-        "\n4. Delete task"
-        "\n5. Complete task"
+        "\n4. Complete task"
+        "\n5. Delete task"
         "\n6. Exit"
     )
 
@@ -30,7 +30,10 @@ def get_task_number() -> int:
 def show_tasks(tasks) -> None:
     if not tasks:
         print("No tasks found.")
+        return
+
     print("----Task List----")
+
     for number, task in enumerate(tasks, start=1):
         print(f"{number}. {task}")
 

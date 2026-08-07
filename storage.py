@@ -6,20 +6,9 @@ from task import Task
 class StorageError(Exception):
     pass
 
-# PermissionError
-# FileNotFoundError
-# IsADirectoryError
-#         ↓
-#    StorageError
-
 
 def save_tasks(tasks: list[Task], file_path: str = "task_data.json") -> None:
     data = [task.to_dict() for task in tasks]
-    # data = []
-    #
-    # for task in tasks:
-    #     task_data = task.to_dict()
-    #     data.append(task_data)
 
     try:
         with open(file_path, "w", encoding="utf-8") as file:
@@ -27,11 +16,6 @@ def save_tasks(tasks: list[Task], file_path: str = "task_data.json") -> None:
 
     except OSError as error:
         raise StorageError("Could not save task data.") from error
-
-    # OSError
-    # ├── FileNotFoundError
-    # ├── PermissionError
-    # └── IsADirectoryError
 
 
 def load_tasks(file_path: str = "task_data.json") -> list[Task]:

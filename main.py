@@ -114,10 +114,10 @@ def main() -> None:
                 handle_view_tasks(manager)
             elif choice == "3":     # 3. Update task
                 handle_update_task(manager)
-            elif choice == "4":     # 4. Delete task
-                handle_delete_task(manager)
-            elif choice == "5":     # 5. Complete task
+            elif choice == "4":     # 4. Complete task
                 handle_complete_task(manager)
+            elif choice == "5":     # 5. Delete task
+                handle_delete_task(manager)
             elif choice == "6":     # 6. Exit
                 break
             else:
